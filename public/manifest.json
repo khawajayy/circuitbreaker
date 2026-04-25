@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Circuit Breaker",
+  "version": "1.0",
+  "description": "An anti-doomscrolling tool that intercepts high-dopamine websites with a deliberate, AI-powered intervention.",
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "assets/background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ruleset_1",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  }
+}
